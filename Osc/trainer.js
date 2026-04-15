@@ -1,15 +1,9 @@
 const osc = require("osc");
 
-// ======================================
-// CONFIG — CHANGE THIS + RESTART SCRIPT
-// ======================================
-const MODE = "calm"; // 👉 change to "overloaded"
+const MODE = "calm";
 
 console.log("🚨 CURRENT MODE:", MODE);
 
-// ======================================
-// OSC SETUP
-// ======================================
 const udpPort = new osc.UDPPort({
   localAddress: "127.0.0.1",
   localPort: 57122,
@@ -22,12 +16,8 @@ udpPort.open();
 udpPort.on("ready", () => {
   console.log("✅ Trainer connected to ML Bridge");
 
-  setInterval(sendTrainingData, 100); // 10x per second
+  setInterval(sendTrainingData, 100); 
 });
-
-// ======================================
-// TRAINING DATA GENERATOR
-// ======================================
 
 function sendTrainingData() {
 
@@ -42,14 +32,12 @@ function sendTrainingData() {
     mouseVelocity = random(10, 100);
   }
 
-  // 🔴 OVERLOADED (fast + chaotic)
   if (MODE === "overloaded") {
     interactionSpeed = random(2.5, 6.0);
     backlog = random(20, 50);
     mouseVelocity = random(300, 1200);
   }
 
-  // SEND TO ML BRIDGE
   udpPort.send({
     address: "/features",
     args: [
@@ -59,7 +47,6 @@ function sendTrainingData() {
     ]
   });
 
-  // DEBUG OUTPUT
   console.log(
     "MODE:", MODE,
     "| speed:", interactionSpeed.toFixed(2),
@@ -67,10 +54,6 @@ function sendTrainingData() {
     "| velocity:", mouseVelocity.toFixed(2)
   );
 }
-
-// ======================================
-// UTILITY
-// ======================================
 
 function random(min, max) {
   return Math.random() * (max - min) + min;
